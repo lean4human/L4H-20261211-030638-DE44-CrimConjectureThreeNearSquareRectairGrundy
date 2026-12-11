@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-030638-DE44-CrimConjectureThreeNearSquareRectairGrundy",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $r\\ge 7$ and every integer $k$ with $0\\le k<\\min(r,r-1)$, Conjecture 3 asserts\n$$\nG(R^k_{r,r-1})=\n\\begin{cases}\n3 & \\text{if } k=r-2\\text{ and }r\\text{ is odd},\\\\\n1 & \\text{otherwise}.\n\\end{cases}\n$$\nIt also asserts\n$$\nG(R^1_{3,2})=G(R^3_{5,4})=3,\\qquad G(R^2_{4,3})=2,\\qquad G(R^4_{6,5})=5.\n$$\nThe final sentence assigns value $1$ to all other rectairs. On its literal reading, using the paper’s definition of rectair, this applies to the empty partition and every nonempty rectair outside the displayed family and the four listed cases.",
+          "title": "Sprague–Grundy values of near-square rectairs in CRIM (Conjecture 3 as printed)",
+          "value": "The conjecture proposed exact normal-play values for a family of near-square rectairs, beyond the losing-position classification in the paper."
+        },
+        "zh": {
+          "statement": "对每个整数 $r\\ge 7$ 以及每个满足 $0\\le k<\\min(r,r-1)$ 的整数 $k$，猜想 3 断言\n$$\nG(R^k_{r,r-1})=\n\\begin{cases}\n3 & \\text{若 } k=r-2\\text{ 且 }r\\text{ 为奇数},\\\\\n1 & \\text{在其余情形下}.\n\\end{cases}\n$$\n它还断言\n$$\nG(R^1_{3,2})=G(R^3_{5,4})=3,\\qquad G(R^2_{4,3})=2,\\qquad G(R^4_{6,5})=5.\n$$\n末句断言其余所有 rectair 的值都是 $1$。按该句字面及论文对 rectair 的定义，这包括空分拆，以及不在上述公式族和四个列举情形之内的每个非空 rectair。",
+          "title": "CRIM 近正方形 rectair 的 Sprague–Grundy 值（猜想 3 原印版）",
+          "value": "猜想试图在论文的必败局面分类之外，进一步给出近正方形 rectair 族在正常玩法下的精确数值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ina Bašić",
+          "Eric Gottlieb",
+          "Matjaž Krnc"
+        ],
+        "locator": "Section 5, Conjecture 3, page 18 in both the printed text and the PDF.",
+        "path": "README.md",
+        "prior_credit": "Bašić, Gottlieb and Krnc proposed the formula. TrureTuring formalized a counterexample to its displayed large-row clause at seven rows, six columns and five descending parts.",
+        "revision": "c6f645267ddd1c96d0ab9587776091e0cf591a2b",
+        "sha256": "bf200587257b70e8fb0398c5f29187c9e269235ee44c5d3bfc7797e12844a6dc"
+      },
+      "state": "preparing",
+      "target_digest": "9f2de615c1e8078c76e7db2e467d9460f3d8c88d53ca9266d2a59ef16b91169b"
+    }
+  }
 }
