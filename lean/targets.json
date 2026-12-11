@@ -24,6 +24,30 @@
           "value": "猜想试图在论文的必败局面分类之外，进一步给出近正方形 rectair 族在正常玩法下的精确数值。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero taper gives a rectangle. The maximal taper triggers the branch for odd row counts. The printed catch-all includes the empty rectair under the literal reading.",
+        "correspondence": {
+          "conclusion": "The large formula assigns three in the odd-row maximal-taper branch and one otherwise. The named cases have values three, three, two and five, and the literal residual assertion assigns one.",
+          "correspondence": "The two displays and the final sentence correspond to seven consecutive conjuncts in Lean. The empty rectair supplies a separate instance of the residual assertion.",
+          "definitions": "The paper uses positive, weakly decreasing row lengths, including the empty partition. Rectair construction, row and column deletion, and ordinary Grundy evaluation agree with the frozen definitions.",
+          "hypotheses": "The large formula uses at least seven rows and the valid rectair taper range. The four triples satisfy the positive dimensions and strict taper bounds. The last quantifier uses those bounds for arbitrary nonempty rectairs.",
+          "reviewer": "site-review-ABtEBp4Oi50_1SMyh-wd0Yvfmcxl3GAXvMKOmqA_tSE",
+          "scope": "This is the independently numbered Conjecture 3. The frozen wording follows the displayed dimensions and records the literal reading of the final sentence.",
+          "source_statement": "Conjecture 3 on page eighteen of arXiv version one states the large-row formula, four small-case values and a value of one for all other rectairs."
+        },
+        "dependencies": "Sections 2.1, 2.2, 2.3 and 3 give the underlying partitions, rectairs, normal-play values and moves. Mathlib supplies the list and set recursion primitives.",
+        "domains": "Natural numbers represent the nonnegative integer parameters. Strict positivity of the nonempty dimensions and strict taper bounds make the constructed row lengths positive.",
+        "evidence": {
+          "audit_sha256": "029fd8e974d46834c2018d2d555fd79354fea563d0379a2a507114f90f4c9484",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e2b0ba3a2eee8d6a4681b4bc0b39bd1d0255fc6307d6fb931a6ca5d9caa09c14"
+        },
+        "nonvacuity": "Seven rows, six columns and a taper count of five instantiate the displayed exceptional branch. Three rows, two columns and zero taper instantiate the nonempty residual clause.",
+        "preparer": "site-publication-c6f645267ddd1c96d0ab9587776091e0cf591a2b",
+        "reviewer": "site-review-ABtEBp4Oi50_1SMyh-wd0Yvfmcxl3GAXvMKOmqA_tSE",
+        "source_sha256": "bf200587257b70e8fb0398c5f29187c9e269235ee44c5d3bfc7797e12844a6dc",
+        "target_digest": "9f2de615c1e8078c76e7db2e467d9460f3d8c88d53ca9266d2a59ef16b91169b"
+      },
       "source": {
         "authors": [
           "Ina Bašić",
@@ -36,7 +60,7 @@
         "revision": "c6f645267ddd1c96d0ab9587776091e0cf591a2b",
         "sha256": "bf200587257b70e8fb0398c5f29187c9e269235ee44c5d3bfc7797e12844a6dc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9f2de615c1e8078c76e7db2e467d9460f3d8c88d53ca9266d2a59ef16b91169b"
     }
   }
