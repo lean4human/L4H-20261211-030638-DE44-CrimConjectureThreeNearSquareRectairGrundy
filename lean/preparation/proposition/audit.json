@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At taper count zero the mapped range is empty and the whole partition is rectangular. A separate empty list represents the empty rectair.",
+      "clause": "rectair-domain-and-construction",
+      "conclusion": "The constructor gives the partition with the requested row count, maximal part equal to the column count, and exactly the prescribed number of tapering parts.",
+      "definitions": "Section 2.1 represents a partition by positive parts in weakly decreasing order. List repetition builds the constant initial block and the mapped range builds the unit-decreasing tail.",
+      "dependencies": "The strict upper bound on the taper count keeps the replicated block nonempty and the last tapered part positive. The supporting list operations come from Mathlib.",
+      "hypotheses": "In the target the large family and final nonempty family supply the parameter bounds. Each of the named small triples satisfies those same bounds.",
+      "nonvacuity": "For three rows, two columns and taper count zero the constructor returns three copies of two, which is an admissible nonempty rectair.",
+      "quantifiers": "Section 2.2 ranges over both positive dimensions and each admissible integral taper count. It also includes the empty partition.",
+      "scope_and_credit": "The mathematical definition is from Bašić, Gottlieb and Krnc, Sections 2.1 and 2.2. The frozen constructor follows the credited TrureTuring formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list has no row or column moves. Duplicate descriptions of a follower collapse when its value enters the finite set.",
+      "clause": "crim-legal-followers",
+      "conclusion": "The move list combines row deletion with row deletion in the transpose followed by transposition back, exactly as Section 3 specifies.",
+      "definitions": "The height at a zero-based column counts rows that extend to that column. Its positive values in column order form the transpose partition.",
+      "dependencies": "Column enumeration may stop at the cell count since that bound is at least the length of every row. Filtering zero heights leaves the actual columns.",
+      "hypotheses": "All starting paper positions are partitions with positive row lengths, with the empty position allowed. Interior zero padding cannot appear in these positions.",
+      "nonvacuity": "A one-cell diagram has the empty diagram as a follower by either allowed deletion, and a diagram with more than one row admits row moves.",
+      "quantifiers": "The paper allows deletion of any existing row or any existing column from a CRIM position.",
+      "scope_and_credit": "Bašić, Gottlieb and Krnc define the game on page eight. TrureTuring supplied the executable row and transpose representation adapted in the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ordinary value of the empty partition is zero by taking the minimum missing natural number of an empty set of values.",
+      "clause": "normal-play-evaluation",
+      "conclusion": "The evaluator uses well-founded recursion on cell count and takes the least excluded value of the follower values at every step.",
+      "definitions": "A finite value set of cardinality n must omit at least one of the first n plus one natural numbers. The minimum of the missing numbers in that interval is the least excluded value.",
+      "dependencies": "Move descent ensures termination and finiteness. The target uses Mathlib finite sets and their minima to express the normal-play recursion.",
+      "hypotheses": "Every move removes a positive number of cells. The target proves descent on cell count for the row and column moves.",
+      "nonvacuity": "The rule defines an ordinary value for the terminal position and for any nonempty position by recursion to smaller diagrams.",
+      "quantifiers": "The ordinary value is computed at each position from the ordinary values of all its legal followers.",
+      "scope_and_credit": "Section 2.3 describes the ordinary Sprague–Grundy value and contrasts it with misère play. The executable evaluator is adapted from TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At seven rows the family includes taper counts zero through five. The last of these meets the condition for the value three.",
+      "clause": "large-near-square-family",
+      "conclusion": "With odd row count and taper count two less than the row count, the predicted value is three. Every other admissible parameter pair in the family is assigned one.",
+      "definitions": "The rectair has one fewer column than rows, and the test for odd rows is the remainder one on division by two.",
+      "dependencies": "The evaluation and rectair definitions implement Sections 2 and 3. The formula and the four nearby examples fix the column parameter at one less than the row parameter.",
+      "hypotheses": "The display uses at least seven rows. The strict bounds on the taper count come from Section 2.2 and ensure every parameter denotes a valid rectair.",
+      "nonvacuity": "Seven rows, six columns and five tapering parts is an admissible instance in the branch that predicts three. Taper count zero is admissible in the branch that predicts one.",
+      "quantifiers": "For each natural row count at least seven and each natural taper count strictly smaller than both dimensions, the conjecture asserts the displayed value.",
+      "scope_and_credit": "Ina Bašić, Eric Gottlieb and Matjaž Krnc give this clause in Conjecture 3 of their first arXiv version on page eighteen. TrureTuring’s fixed declaration refutes this first conjunct at the seven-row instance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The row count three is below seven and the taper count one is the largest valid value for column count two.",
+      "clause": "small-three-two-one",
+      "conclusion": "The paper and the corresponding conjunct assign the ordinary Grundy value three to this fixed diagram.",
+      "definitions": "The constructions in Section 2.2 and in Lean both specify the positive row-length list [2, 2, 1].",
+      "dependencies": "This equality uses the same rectair construction and normal-play evaluator as the large family. The residual family excludes this triple.",
+      "hypotheses": "Both dimensions are positive, and the taper count one is strictly less than the column count two and the row count three.",
+      "nonvacuity": "The explicit positive row sequence [2, 2, 1] gives an actual diagram of exactly the stated size.",
+      "quantifiers": "This is a single ground equality for the particular rectair with three rows, two columns and taper count one.",
+      "scope_and_credit": "Ina Bašić, Eric Gottlieb and Matjaž Krnc give this clause in Conjecture 3 of their first arXiv version on page eighteen. This equality is transcribed as a required conjunct of the proposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The row count five is below seven and the taper count three is the largest valid value for column count four.",
+      "clause": "small-five-four-three",
+      "conclusion": "The paper and the corresponding conjunct assign the ordinary Grundy value three to this fixed diagram.",
+      "definitions": "The constructions in Section 2.2 and in Lean both specify the positive row-length list [4, 4, 3, 2, 1].",
+      "dependencies": "This equality uses the same rectair construction and normal-play evaluator as the large family. The residual family excludes this triple.",
+      "hypotheses": "Both dimensions are positive, and the taper count three is strictly less than the column count four and the row count five.",
+      "nonvacuity": "The explicit positive row sequence [4, 4, 3, 2, 1] gives an actual diagram of exactly the stated size.",
+      "quantifiers": "This is a single ground equality for the particular rectair with five rows, four columns and taper count three.",
+      "scope_and_credit": "Ina Bašić, Eric Gottlieb and Matjaž Krnc give this clause in Conjecture 3 of their first arXiv version on page eighteen. This equality is transcribed as a required conjunct of the proposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The row count four is below seven and the taper count two is the largest valid value for column count three.",
+      "clause": "small-four-three-two",
+      "conclusion": "The paper and the corresponding conjunct assign the ordinary Grundy value two to this fixed diagram.",
+      "definitions": "The constructions in Section 2.2 and in Lean both specify the positive row-length list [3, 3, 2, 1].",
+      "dependencies": "This equality uses the same rectair construction and normal-play evaluator as the large family. The residual family excludes this triple.",
+      "hypotheses": "Both dimensions are positive, and the taper count two is strictly less than the column count three and the row count four.",
+      "nonvacuity": "The explicit positive row sequence [3, 3, 2, 1] gives an actual diagram of exactly the stated size.",
+      "quantifiers": "This is a single ground equality for the particular rectair with four rows, three columns and taper count two.",
+      "scope_and_credit": "Ina Bašić, Eric Gottlieb and Matjaž Krnc give this clause in Conjecture 3 of their first arXiv version on page eighteen. This equality is transcribed as a required conjunct of the proposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The row count six is below seven and the taper count four is the largest valid value for column count five.",
+      "clause": "small-six-five-four",
+      "conclusion": "The paper and the corresponding conjunct assign the ordinary Grundy value five to this fixed diagram.",
+      "definitions": "The constructions in Section 2.2 and in Lean both specify the positive row-length list [5, 5, 4, 3, 2, 1].",
+      "dependencies": "This equality uses the same rectair construction and normal-play evaluator as the large family. The residual family excludes this triple.",
+      "hypotheses": "Both dimensions are positive, and the taper count four is strictly less than the column count five and the row count six.",
+      "nonvacuity": "The explicit positive row sequence [5, 5, 4, 3, 2, 1] gives an actual diagram of exactly the stated size.",
+      "quantifiers": "This is a single ground equality for the particular rectair with six rows, five columns and taper count four.",
+      "scope_and_credit": "Ina Bašić, Eric Gottlieb and Matjaž Krnc give this clause in Conjecture 3 of their first arXiv version on page eighteen. This equality is transcribed as a required conjunct of the proposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty diagram is represented by a separate conjunct and has no positive row or column parameters.",
+      "clause": "residual-empty",
+      "conclusion": "The target gives the empty partition the value one as an assertion of the printed residual clause. The definitions give the empty partition ordinary value zero.",
+      "definitions": "Section 2.2 explicitly includes the empty partition among rectairs. The empty Lean list represents that partition.",
+      "dependencies": "This consequence uses the explicit inclusion of the empty partition in Section 2.2 and the final sentence of Conjecture 3.",
+      "hypotheses": "The empty position lies outside the large family and the four named cases, since each of those cases constructs a nonempty partition.",
+      "nonvacuity": "The empty diagram is a legal terminal position in the game and provides a concrete member of the literal residual class.",
+      "quantifiers": "The printed residual assertion ranges over all other rectairs on the literal reading recorded in the README. Here it is specialized to the single empty diagram.",
+      "scope_and_credit": "Ina Bašić, Eric Gottlieb and Matjaž Krnc give this clause in Conjecture 3 of their first arXiv version on page eighteen. The target records the literal scope and the fixed refutation uses the main displayed clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For near-square diagrams below seven rows the four named triples are excluded. Other admissible triples at those sizes, and valid rectairs with other column counts, lie in the literal residual class.",
+      "clause": "residual-nonempty",
+      "conclusion": "For each remaining nonempty rectair the last sentence asserts ordinary value one, which is the conclusion of the last Lean conjunct.",
+      "definitions": "The guarded parameters give exactly the nonempty rectair class of Section 2.2. Lean uses the same constructor as in the preceding conjuncts.",
+      "dependencies": "The residual clause uses the printed final sentence and the general rectair definition. The conjecture’s introduction motivates a narrower contextual reading, recorded in the review findings.",
+      "hypotheses": "Positive dimensions and a taper count below their minimum identify valid nonempty rectairs. The negated conjunction excludes the large near-square family and the four named triples.",
+      "nonvacuity": "The rectangle of three rows and two columns with taper count zero is an admissible remaining near-square diagram. Theorem 21 of the paper gives its ordinary value as two.",
+      "quantifiers": "The literal reading covers every positive pair of dimensions and every admissible nonnegative taper count remaining after the listed families are excluded.",
+      "scope_and_credit": "Ina Bašić, Eric Gottlieb and Matjaž Krnc give this clause in Conjecture 3 of their first arXiv version on page eighteen. The final sentence is read literally and the fixed counterexample refutes the common main assertion under either reading.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e2b0ba3a2eee8d6a4681b4bc0b39bd1d0255fc6307d6fb931a6ca5d9caa09c14",
+  "repository": "lean4human/L4H-20261211-030638-DE44-CrimConjectureThreeNearSquareRectairGrundy",
+  "reviewer_operation": "site-review-ABtEBp4Oi50_1SMyh-wd0Yvfmcxl3GAXvMKOmqA_tSE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review follows the mathematical display and all four named equalities in Conjecture 3 on page eighteen. Its final sentence is read literally with the rectair definition on page five, which is why the final assertion has an empty and a nonempty clause. The immediately preceding lead-in prints the other sign for the column offset. The conjecture display and each listed triple give the same smaller column dimension, as fixed in both the README and Lean.",
+  "source_digest": "bf200587257b70e8fb0398c5f29187c9e269235ee44c5d3bfc7797e12844a6dc",
+  "target_id": "proposition"
+}

@@ -1,0 +1,131 @@
+{
+  "clauses": [
+    {
+      "excerpt": "An integer partition is a weakly decreasing list of positive integers, possibly empty. A nonempty rectair has the form $R^k_{r,c}=[c^{\\,r-k},c-1,\\ldots,c-k]$ for positive integers $r,c$ and an integer $0\\le k<\\min(r,c)$. It consists of $r-k$ copies of $c$ followed by $k$ decreasing parts. The empty partition is also a rectair.",
+      "id": "rectair-domain-and-construction",
+      "lean_fragment": "private def crimNearSquareRectair (r c k : ℕ) : crimNearSquarePosition :=\n  List.replicate (r - k) c ++ (List.range k).map (fun i => c - (i + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A CRIM move removes any row or column of the Young diagram and closes the gap. Column removal is conjugation, followed by row removal and conjugation again.",
+      "id": "crim-legal-followers",
+      "lean_fragment": "private def crimNearSquareRowMoves (p : crimNearSquarePosition) : List crimNearSquarePosition :=\n  List.rec [] (fun n tail rest => (if n = 0 then [] else [tail]) ++ rest.map (n :: ·)) p\n\n/-- Number of cells in column j, with columns numbered from zero. -/\nprivate def crimNearSquareHeight (p : crimNearSquarePosition) : ℕ → ℕ :=\n  List.rec (fun _ => 0) (fun n _ rest j => (if j < n then 1 else 0) + rest j) p\n\n/-- Conjugation lists the positive column heights in increasing column order. -/\nprivate def crimNearSquareConjugate (p : crimNearSquarePosition) : crimNearSquarePosition :=\n  ((List.range p.sum).map (crimNearSquareHeight p)).filter (· != 0)\n\n/-- All CRIM moves: row deletion, or conjugate-row-conjugate column deletion. -/\nprivate def crimNearSquareMoves (p : crimNearSquarePosition) : List crimNearSquarePosition :=\n  crimNearSquareRowMoves p ++ (crimNearSquareRowMoves (crimNearSquareConjugate p)).map crimNearSquareConjugate",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Under normal play, $G$ is the least nonnegative integer missing from the values of the legal followers. The empty partition has no followers and hence has value $0$.",
+      "id": "normal-play-evaluation",
+      "lean_fragment": "private def crimNearSquareMex (s : Finset ℕ) : ℕ :=\n  (Finset.range (s.card + 1) \\ s).min' (crimNearSquareMissingNonempty s)\n\n/-- Sprague–Grundy evaluation by well-founded recursion on the total cell count. -/\nprivate def crimNearSquareGrundy : crimNearSquarePosition → ℕ :=\n  (measure List.sum).wf.fix fun p rec =>\n    crimNearSquareMex ((crimNearSquareMoves p).attach.map (fun q => rec q.val (crimNearSquareMoveDecreases p q.val q.property))).toFinset",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $r\\ge 7$ and every integer $k$ with $0\\le k<\\min(r,r-1)$, Conjecture 3 asserts\n$$\nG(R^k_{r,r-1})=\n\\begin{cases}\n3 & \\text{if } k=r-2\\text{ and }r\\text{ is odd},\\\\\n1 & \\text{otherwise}.\n\\end{cases}\n$$",
+      "id": "large-near-square-family",
+      "lean_fragment": "  (∀ r k : ℕ, 7 ≤ r → k < min r (r - 1) →\n    crimNearSquareGrundy (crimNearSquareRectair r (r - 1) k) =\n      if k = r - 2 ∧ r % 2 = 1 then 3 else 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "G(R^1_{3,2})=G(R^3_{5,4})=3,\\qquad G(R^2_{4,3})=2,\\qquad G(R^4_{6,5})=5.",
+      "id": "small-three-two-one",
+      "lean_fragment": "  crimNearSquareGrundy (crimNearSquareRectair 3 2 1) = 3 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "G(R^1_{3,2})=G(R^3_{5,4})=3,\\qquad G(R^2_{4,3})=2,\\qquad G(R^4_{6,5})=5.",
+      "id": "small-five-four-three",
+      "lean_fragment": "  crimNearSquareGrundy (crimNearSquareRectair 5 4 3) = 3 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "G(R^1_{3,2})=G(R^3_{5,4})=3,\\qquad G(R^2_{4,3})=2,\\qquad G(R^4_{6,5})=5.",
+      "id": "small-four-three-two",
+      "lean_fragment": "  crimNearSquareGrundy (crimNearSquareRectair 4 3 2) = 2 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "G(R^1_{3,2})=G(R^3_{5,4})=3,\\qquad G(R^2_{4,3})=2,\\qquad G(R^4_{6,5})=5.",
+      "id": "small-six-five-four",
+      "lean_fragment": "  crimNearSquareGrundy (crimNearSquareRectair 6 5 4) = 5 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The final sentence assigns value $1$ to all other rectairs. On its literal reading, using the paper’s definition of rectair, this applies to the empty partition and every nonempty rectair outside the displayed family and the four listed cases.",
+      "id": "residual-empty",
+      "lean_fragment": "  crimNearSquareGrundy [] = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The final sentence assigns value $1$ to all other rectairs. On its literal reading, using the paper’s definition of rectair, this applies to the empty partition and every nonempty rectair outside the displayed family and the four listed cases.",
+      "id": "residual-nonempty",
+      "lean_fragment": "  (∀ r c k : ℕ, 0 < r → 0 < c → k < min r c →\n    ¬ (c = r - 1 ∧\n      (7 ≤ r ∨ (r = 3 ∧ k = 1) ∨ (r = 5 ∧ k = 3) ∨\n        (r = 4 ∧ k = 2) ∨ (r = 6 ∧ k = 4))) →\n    crimNearSquareGrundy (crimNearSquareRectair r c k) = 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c6f645267ddd1c96d0ab9587776091e0cf591a2b",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition records the large-row formula, four named equalities and the literal final sentence. A seven-row counterexample to the displayed formula refutes their conjunction.",
+      "credit": "Ina Bašić, Eric Gottlieb and Matjaž Krnc proposed Conjecture 3 in their June 2026 preprint. Trureturing formalized the seven-row counterexample in its fixed Lean declaration.",
+      "motivation": "The paper classifies losing rectairs. The conjecture asks for exact normal-play Sprague–Grundy values in a near-square family and gives predictions for the remaining rectairs.",
+      "statement": "For every integer $r\\ge 7$ and every integer $k$ with $0\\le k<\\min(r,r-1)$, Conjecture 3 asserts\n$$\nG(R^k_{r,r-1})=\n\\begin{cases}\n3 & \\text{if } k=r-2\\text{ and }r\\text{ is odd},\\\\\n1 & \\text{otherwise}.\n\\end{cases}\n$$\nIt also asserts\n$$\nG(R^1_{3,2})=G(R^3_{5,4})=3,\\qquad G(R^2_{4,3})=2,\\qquad G(R^4_{6,5})=5.\n$$\nThe final sentence assigns value $1$ to all other rectairs. On its literal reading, using the paper’s definition of rectair, this applies to the empty partition and every nonempty rectair outside the displayed family and the four listed cases.",
+      "title": "Sprague–Grundy values of near-square rectairs in CRIM (Conjecture 3 as printed)"
+    },
+    "zh": {
+      "contribution": "冻结命题收录大行数公式、四个具体等式以及末句的字面断言。七行六列且有五个递减部分的反例否定了主体公式，因此也否定整个合取命题。",
+      "credit": "猜想三由 Ina Bašić、Eric Gottlieb 和 Matjaž Krnc 在二零二六年六月的预印本中提出。Trureturing 在固定的 Lean 声明中形式化了七行反例。",
+      "motivation": "论文刻画了必败的rectair，猜想进一步为近正方形的一族给出正常玩法下的精确斯普拉格–格兰迪值，并对其余rectair给出预测。",
+      "statement": "对每个整数 $r\\ge 7$ 以及每个满足 $0\\le k<\\min(r,r-1)$ 的整数 $k$，猜想 3 断言\n$$\nG(R^k_{r,r-1})=\n\\begin{cases}\n3 & \\text{若 } k=r-2\\text{ 且 }r\\text{ 为奇数},\\\\\n1 & \\text{在其余情形下}.\n\\end{cases}\n$$\n它还断言\n$$\nG(R^1_{3,2})=G(R^3_{5,4})=3,\\qquad G(R^2_{4,3})=2,\\qquad G(R^4_{6,5})=5.\n$$\n末句断言其余所有 rectair 的值都是 $1$。按该句字面及论文对 rectair 的定义，这包括空分拆，以及不在上述公式族和四个列举情形之内的每个非空 rectair。",
+      "title": "CRIM 近正方形 rectair 的 Sprague–Grundy 值（猜想 3 原印版）"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-030638-DE44-CrimConjectureThreeNearSquareRectairGrundy",
+  "review_scope": {
+    "boundary_cases": "Zero taper gives a rectangle. The maximal taper triggers the branch for odd row counts. The printed catch-all includes the empty rectair under the literal reading.",
+    "correspondence": {
+      "conclusion": "The large formula assigns three in the odd-row maximal-taper branch and one otherwise. The named cases have values three, three, two and five, and the literal residual assertion assigns one.",
+      "correspondence": "The two displays and the final sentence correspond to seven consecutive conjuncts in Lean. The empty rectair supplies a separate instance of the residual assertion.",
+      "definitions": "The paper uses positive, weakly decreasing row lengths, including the empty partition. Rectair construction, row and column deletion, and ordinary Grundy evaluation agree with the frozen definitions.",
+      "hypotheses": "The large formula uses at least seven rows and the valid rectair taper range. The four triples satisfy the positive dimensions and strict taper bounds. The last quantifier uses those bounds for arbitrary nonempty rectairs.",
+      "reviewer": "site-review-ABtEBp4Oi50_1SMyh-wd0Yvfmcxl3GAXvMKOmqA_tSE",
+      "scope": "This is the independently numbered Conjecture 3. The frozen wording follows the displayed dimensions and records the literal reading of the final sentence.",
+      "source_statement": "Conjecture 3 on page eighteen of arXiv version one states the large-row formula, four small-case values and a value of one for all other rectairs."
+    },
+    "dependencies": "Sections 2.1, 2.2, 2.3 and 3 give the underlying partitions, rectairs, normal-play values and moves. Mathlib supplies the list and set recursion primitives.",
+    "domains": "Natural numbers represent the nonnegative integer parameters. Strict positivity of the nonempty dimensions and strict taper bounds make the constructed row lengths positive.",
+    "nonvacuity": "Seven rows, six columns and a taper count of five instantiate the displayed exceptional branch. Three rows, two columns and zero taper instantiate the nonempty residual clause.",
+    "preparer": "site-publication-c6f645267ddd1c96d0ab9587776091e0cf591a2b",
+    "reviewer": "site-review-ABtEBp4Oi50_1SMyh-wd0Yvfmcxl3GAXvMKOmqA_tSE",
+    "source_sha256": "bf200587257b70e8fb0398c5f29187c9e269235ee44c5d3bfc7797e12844a6dc",
+    "target_digest": "9f2de615c1e8078c76e7db2e467d9460f3d8c88d53ca9266d2a59ef16b91169b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ina Bašić",
+      "Eric Gottlieb",
+      "Matjaž Krnc"
+    ],
+    "locator": "Section 5, Conjecture 3, page 18 in both the printed text and the PDF.",
+    "path": "README.md",
+    "prior_credit": "Bašić, Gottlieb and Krnc proposed the formula. TrureTuring formalized a counterexample to its displayed large-row clause at seven rows, six columns and five descending parts.",
+    "revision": "c6f645267ddd1c96d0ab9587776091e0cf591a2b",
+    "sha256": "bf200587257b70e8fb0398c5f29187c9e269235ee44c5d3bfc7797e12844a6dc"
+  },
+  "source_digest": "bf200587257b70e8fb0398c5f29187c9e269235ee44c5d3bfc7797e12844a6dc",
+  "sources": {
+    "README.md": {
+      "sha256": "bf200587257b70e8fb0398c5f29187c9e269235ee44c5d3bfc7797e12844a6dc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Evaluator and rectair construction adapted from TrureTuring, Apache-2.0.\n-- D5/S0/Certificates/Games/CrimGrundyRefutation.lean at 1161e97e2525bf5f234321685d4420c8c52f30a4.\n\n/-- Row lengths; paper positions have positive entries in decreasing order. -/\nprivate abbrev crimNearSquarePosition := List ℕ\n\n/-- Remove any positive row, preserving the order of all remaining rows. -/\nprivate def crimNearSquareRowMoves (p : crimNearSquarePosition) : List crimNearSquarePosition :=\n  List.rec [] (fun n tail rest => (if n = 0 then [] else [tail]) ++ rest.map (n :: ·)) p\n\n/-- Number of cells in column j, with columns numbered from zero. -/\nprivate def crimNearSquareHeight (p : crimNearSquarePosition) : ℕ → ℕ :=\n  List.rec (fun _ => 0) (fun n _ rest j => (if j < n then 1 else 0) + rest j) p\n\n/-- Conjugation lists the positive column heights in increasing column order. -/\nprivate def crimNearSquareConjugate (p : crimNearSquarePosition) : crimNearSquarePosition :=\n  ((List.range p.sum).map (crimNearSquareHeight p)).filter (· != 0)\n\n/-- All CRIM moves: row deletion, or conjugate-row-conjugate column deletion. -/\nprivate def crimNearSquareMoves (p : crimNearSquarePosition) : List crimNearSquarePosition :=\n  crimNearSquareRowMoves p ++ (crimNearSquareRowMoves (crimNearSquareConjugate p)).map crimNearSquareConjugate\n\nprivate def crimNearSquareRowDecreases (p q : crimNearSquarePosition) (h : q ∈ crimNearSquareRowMoves p) : q.sum < p.sum := by\n  induction p generalizing q with\n  | nil => simp [crimNearSquareRowMoves] at h\n  | cons n p ih =>\n    simp only [crimNearSquareRowMoves, List.mem_append, List.mem_map] at h\n    rcases h with h | ⟨s, hs, rfl⟩\n    · split_ifs at h with hn\n      · simp at h\n      · simp only [List.mem_singleton] at h\n        subst q\n        simp only [List.sum_cons]\n        omega\n    · simpa using Nat.add_lt_add_left (ih s hs) n\n\nprivate def crimNearSquareSumIndicator (w n : ℕ) (h : n ≤ w) :\n    ((List.range w).map (fun j => if j < n then 1 else 0)).sum = n := by\n  induction w with\n  | zero =>\n    have : n = 0 := by omega\n    subst n\n    simp\n  | succ w ih =>\n    rw [List.range_succ, List.map_append, List.sum_append]\n    simp only [List.map_singleton, List.sum_singleton]\n    by_cases hn : n ≤ w\n    · rw [ih hn, if_neg (by omega)]\n      omega\n    · have : n = w + 1 := by omega\n      subst n\n      have he : ((List.range w).map (fun j => if j < w + 1 then 1 else 0)) =\n          (List.range w).map (fun _ => 1) := by\n        apply List.map_congr_left\n        intro j hj\n        simp only [List.mem_range] at hj\n        simp [show j < w + 1 by omega]\n      rw [he]\n      simp\n\nprivate def crimNearSquareSumHeights (p : crimNearSquarePosition) (w : ℕ) (h : ∀ n ∈ p, n ≤ w) :\n    ((List.range w).map (crimNearSquareHeight p)).sum = p.sum := by\n  induction p with\n  | nil => simp [crimNearSquareHeight]\n  | cons n p ih =>\n    change ((List.range w).map (fun j => (if j < n then 1 else 0) + crimNearSquareHeight p j)).sum =\n      n + p.sum\n    rw [List.sum_map_add, crimNearSquareSumIndicator w n (h n (by simp)),\n      ih (fun x hx => h x (by simp [hx]))]\n\nprivate def crimNearSquareSumNonzero (p : crimNearSquarePosition) : (p.filter (· != 0)).sum = p.sum := by\n  induction p with\n  | nil => rfl\n  | cons n p ih =>\n    by_cases hn : n = 0 <;> simp [hn, ih]\n\nprivate def crimNearSquareConjugateSum (p : crimNearSquarePosition) : (crimNearSquareConjugate p).sum = p.sum := by\n  rw [crimNearSquareConjugate, crimNearSquareSumNonzero]\n  exact crimNearSquareSumHeights p p.sum (fun n hn => List.single_le_sum (fun x _ => Nat.zero_le x) n hn)\n\nprivate def crimNearSquareMoveDecreases (p q : crimNearSquarePosition) (h : q ∈ crimNearSquareMoves p) : q.sum < p.sum := by\n  simp only [crimNearSquareMoves, List.mem_append, List.mem_map] at h\n  rcases h with h | ⟨s, hs, rfl⟩\n  · exact crimNearSquareRowDecreases p q h\n  · simpa [crimNearSquareConjugateSum] using crimNearSquareRowDecreases (crimNearSquareConjugate p) s hs\n\nprivate def crimNearSquareMissingNonempty (s : Finset ℕ) :\n    (Finset.range (s.card + 1) \\ s).Nonempty := by\n  apply Finset.sdiff_nonempty.mpr\n  intro h\n  have := Finset.card_le_card h\n  simp only [Finset.card_range] at this\n  omega\n\n/-- Least natural number absent from a finite set, using Mathlib finite minima. -/\nprivate def crimNearSquareMex (s : Finset ℕ) : ℕ :=\n  (Finset.range (s.card + 1) \\ s).min' (crimNearSquareMissingNonempty s)\n\n/-- Sprague–Grundy evaluation by well-founded recursion on the total cell count. -/\nprivate def crimNearSquareGrundy : crimNearSquarePosition → ℕ :=\n  (measure List.sum).wf.fix fun p rec =>\n    crimNearSquareMex ((crimNearSquareMoves p).attach.map (fun q => rec q.val (crimNearSquareMoveDecreases p q.val q.property))).toFinset\n\n/-- The rectair [c^(r-k), c-1, ..., c-k]; the claim supplies its valid range. -/\nprivate def crimNearSquareRectair (r c k : ℕ) : crimNearSquarePosition :=\n  List.replicate (r - k) c ++ (List.range k).map (fun i => c - (i + 1))\n\n/-- The displayed formula, the four small cases and the literal final sentence. -/\ndef wishpool_target_prop : Prop :=\n  (∀ r k : ℕ, 7 ≤ r → k < min r (r - 1) →\n    crimNearSquareGrundy (crimNearSquareRectair r (r - 1) k) =\n      if k = r - 2 ∧ r % 2 = 1 then 3 else 1) ∧\n  crimNearSquareGrundy (crimNearSquareRectair 3 2 1) = 3 ∧\n  crimNearSquareGrundy (crimNearSquareRectair 5 4 3) = 3 ∧\n  crimNearSquareGrundy (crimNearSquareRectair 4 3 2) = 2 ∧\n  crimNearSquareGrundy (crimNearSquareRectair 6 5 4) = 5 ∧\n  crimNearSquareGrundy [] = 1 ∧\n  (∀ r c k : ℕ, 0 < r → 0 < c → k < min r c →\n    ¬ (c = r - 1 ∧\n      (7 ≤ r ∨ (r = 3 ∧ k = 1) ∨ (r = 5 ∧ k = 3) ∨\n        (r = 4 ∧ k = 2) ∨ (r = 6 ∧ k = 4))) →\n    crimNearSquareGrundy (crimNearSquareRectair r c k) = 1)\n",
+    "state": "preparing",
+    "target_digest": "9f2de615c1e8078c76e7db2e467d9460f3d8c88d53ca9266d2a59ef16b91169b"
+  },
+  "target_id": "proposition"
+}
